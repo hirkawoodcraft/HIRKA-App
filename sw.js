@@ -1,5 +1,5 @@
-/* HIRKA 2.6.7: versioned shell and independent studio route. */
-const CACHE_NAME='hirka-app-shell-studio-2-6-7';
+/* HIRKA 2.6.8: versioned shell and independent studio route. */
+const CACHE_NAME='hirka-app-shell-studio-2-6-8';
 const ASSETS=['./','./index.html','./studio.html','./manifest.json','./icon-192.png','./icon-512.png','./apple-touch-icon.png'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE_NAME).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(Promise.all([caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('hirka-app-shell-')&&k!==CACHE_NAME).map(k=>caches.delete(k)))),self.clients.claim()])));

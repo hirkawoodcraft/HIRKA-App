@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
-<title>HIRKA 2.6.3</title>
+<title>HIRKA 2.6.7</title>
 <link href="manifest.json" rel="manifest"/>
 <meta content="#2B241F" name="theme-color"/>
 <link href="icon-192.png" rel="icon" type="image/png"/>
@@ -1518,7 +1518,7 @@ async function initCloud(){
  DB=null;
  if(!DB){DB=await localDB().catch(err=>{console.warn('IndexedDB unavailable, using localStorage fallback',err);return hirka90FallbackDB()});{const e=$('#lnote');e.textContent='پروژه‌ها در پایگاه داده محلی این دستگاه (IndexedDB) ذخیره می‌شوند؛ هنوز همگام‌سازی ابری فعال نیست. گاهی از «پشتیبان کامل» فایل بگیرید تا اگر اطلاعات مرورگر پاک شد، چیزی از دست نرود.';e.classList.remove('hide')}}
  pcol=DB.collection('projects');
- try{const sn=await DB.collection('meta').doc('settings').get(),d=sn.data&&sn.data();if(d){if(Array.isArray(d.presets))SET.presets=clean(d.presets);SET.logo=d.logo||DEFLOGO;SET.color=clean(d.color||DEFCOL);if(Array.isArray(d.terms))SET.terms=clean(d.terms);if(d.co)SET.co=clean(d.co);if(d.lh!==undefined)SET.lh=d.lh;if(Array.isArray(d.rem))SET.rem=clean(d.rem);if(Array.isArray(d.rmTypes))SET.rmTypes=clean(d.rmTypes);if(d.remMin!==undefined)SET.remMin=d.remMin;if(d.optLv)SET.optLv=d.optLv;if(d.studioLibrary25&&Array.isArray(d.studioLibrary25.models)&&!SET.studioLibrary25?.saved263)SET.studioLibrary25=d.studioLibrary25;try{let l=JSON.parse(localStorage.getItem('hirka_studio_shared263')||'null');if(l&&Array.isArray(l.models)&&(!SET.studioLibrary25?.saved263||l.saved263>=SET.studioLibrary25.saved263))SET.studioLibrary25=l}catch(e){}try{localStorage.setItem('hirka_cloud32_settings',JSON.stringify(SET))}catch(e){}useLogo()}else saveSet()}catch(e){}
+ try{const sn=await DB.collection('meta').doc('settings').get(),d=sn.data&&sn.data();if(d){if(Array.isArray(d.presets))SET.presets=clean(d.presets);SET.logo=d.logo||DEFLOGO;SET.color=clean(d.color||DEFCOL);if(Array.isArray(d.terms))SET.terms=clean(d.terms);if(d.co)SET.co=clean(d.co);if(d.lh!==undefined)SET.lh=d.lh;if(Array.isArray(d.rem))SET.rem=clean(d.rem);if(Array.isArray(d.rmTypes))SET.rmTypes=clean(d.rmTypes);if(d.remMin!==undefined)SET.remMin=d.remMin;if(d.optLv)SET.optLv=d.optLv;if(d.studioLibrary25&&Array.isArray(d.studioLibrary25.models)&&!SET.studioLibrary25?.saved263)SET.studioLibrary25=d.studioLibrary25;try{let l=JSON.parse(localStorage.getItem('hirka_studio_personal264')||'null');if(l&&Array.isArray(l.models)&&(!SET.studioLibrary25?.saved263||l.saved263>=SET.studioLibrary25.saved263))SET.studioLibrary25=l}catch(e){}try{localStorage.setItem('hirka_cloud32_settings',JSON.stringify(SET))}catch(e){}useLogo()}else saveSet()}catch(e){}
  pcol.onSnapshot(sn=>{plist=sn.docs.map(d=>Object.assign({id:d.id},clean(d.data())));drawList()},()=>{});
  tab(0)}
 $('#plist').innerHTML='<div class="card" style="color:var(--mut)">در حال بارگذاری…</div>';tab(0);
@@ -3751,15 +3751,15 @@ const origClose=KS.close;KS.close=function(...a){manual=false;category=null;retu
  function load(){if(!binding)return;try{const api=frame.contentWindow.HirkaPlanner;if(!api){fallback.hidden=false;fallback.querySelector('p').textContent='استودیو بارگذاری نشد؛ اتصال اینترنت و فایل studio.html را بررسی کنید.';return}loading=true;api.load(binding.job.studio242?.items||[]);loading=false;fallback.hidden=true;if(cutPending253){cutPending253=false;api.cutPreview?.()}}catch(err){loading=false;fallback.hidden=false;fallback.querySelector('p').textContent='باز کردن طرح ناموفق بود.';console.error('HIRKA Studio load:',err);}}
  frame.addEventListener('load',load);
  function show(){if(!S.pid||!S.spaces?.[S.cur])return priorTab(0);binding={pid:S.pid,job:S.spaces[S.cur]};loading=true;fallback.hidden=false;fallback.querySelector('p').textContent='در حال باز کردن استودیو…';overlay.hidden=false;document.body.classList.add('hirka242-open');if(!frame.getAttribute('src'))frame.src='./studio.html?embedded=1';else load();}
- window.Hirka242Host={change(items){if(!binding||loading||S.pid!==binding.pid||!S.spaces.includes(binding.job)||!Array.isArray(items))return;binding.job.studio242={version:'2.6.3',items:JSON.parse(JSON.stringify(items))};persist()},async save(){if(!binding)return;try{persist();await flush();frame.contentWindow.HirkaPlanner?.message('طرح در پرونده ذخیره شد.')}catch(e){frame.contentWindow.HirkaPlanner?.message('ذخیره پایدار ناموفق بود.');console.error(e)}},close(){hide();return priorTab(14)},legacy(n=8){hide();if(n===3){window.hirkaCadLegacy=true;try{return priorTab(3)}finally{window.hirkaCadLegacy=false}}return priorTab(8)}};
+ window.Hirka242Host={change(items){if(!binding||loading||S.pid!==binding.pid||!S.spaces.includes(binding.job)||!Array.isArray(items))return;binding.job.studio242={version:'2.6.7',items:JSON.parse(JSON.stringify(items))};persist()},async save(){if(!binding)return;try{persist();await flush();frame.contentWindow.HirkaPlanner?.message('طرح در پرونده ذخیره شد.')}catch(e){frame.contentWindow.HirkaPlanner?.message('ذخیره پایدار ناموفق بود.');console.error(e)}},close(){hide();return priorTab(14)},legacy(n=8){hide();if(n===3){window.hirkaCadLegacy=true;try{return priorTab(3)}finally{window.hirkaCadLegacy=false}}return priorTab(8)}};
 const host25=window.Hirka242Host;
 let downloadUrl257=null;
 host25.download257=(name,blob)=>{if(downloadUrl257)URL.revokeObjectURL(downloadUrl257);downloadUrl257=URL.createObjectURL(blob);let a=document.createElement('a');a.href=downloadUrl257;a.download=name;a.style.display='none';document.body.append(a);a.click();a.remove()};
 
-host25.getLibrary25=()=>{let v=SET.studioLibrary25||{models:[],hidden:[],cats:[]};try{let r=JSON.parse(localStorage.getItem('hirka_studio_shared263')||'null');if(r&&Array.isArray(r.models)&&r.saved263>(v.saved263||0))v=SET.studioLibrary25=r}catch(e){}return JSON.parse(JSON.stringify(v))};
-host25.setLibrary25=v=>{if(!v||!Array.isArray(v.models)||!Array.isArray(v.hidden)||!Array.isArray(v.cats))return false;let next=JSON.parse(JSON.stringify(v));next.saved263=Math.max(Date.now(),(SET.studioLibrary25?.saved263||0)+1);try{localStorage.setItem('hirka_studio_shared263',JSON.stringify(next));}catch(e){return false}SET.studioLibrary25=next;saveSet();return true};
+host25.getLibrary25=()=>{let v=SET.studioLibrary25?.personal264?SET.studioLibrary25:{models:[],hidden:[],cats:[],names:{},personal264:true};try{let r=JSON.parse(localStorage.getItem('hirka_studio_personal264')||'null');if(r?.personal264&&Array.isArray(r.models)&&r.saved263>(v.saved263||0))v=SET.studioLibrary25=r}catch(e){}return JSON.parse(JSON.stringify(v))};
+host25.setLibrary25=v=>{if(!v||!Array.isArray(v.models)||!Array.isArray(v.hidden)||!Array.isArray(v.cats))return false;let next=JSON.parse(JSON.stringify(v));next.personal264=true;next.saved263=Math.max(Date.now(),(SET.studioLibrary25?.saved263||0)+1);try{if(SET.studioLibrary25&&!SET.studioLibrary25.personal264&&!localStorage.getItem('hirka_studio_archive264'))localStorage.setItem('hirka_studio_archive264',JSON.stringify(SET.studioLibrary25));localStorage.setItem('hirka_studio_personal264',JSON.stringify(next));}catch(e){return false}SET.studioLibrary25=next;saveSet();return true};
 host25.legacyRecipe25=id=>window.HirkaTechnicalLibrary?.recipe(id)||null;
-host25.technicalModels25=()=>window.HirkaTechnicalLibrary?.customModels()||[];
+host25.technicalModels25=()=>[];host25.archivedModel264=id=>{try{for(let k of ['hirka_studio_archive264','hirka_studio_shared263']){let m=JSON.parse(localStorage.getItem(k)||'null')?.models?.find(m=>m.id===id);if(m)return m}if(!SET.studioLibrary25?.personal264)return SET.studioLibrary25?.models?.find(m=>m.id===id)||null}catch(e){}return null};
 host25.openTechnical25=id=>{if(!id){frame.contentWindow.HirkaPlanner?.manageLibrary?.();return}window.HirkaTechnicalLibrary?.open(id)};
 
 host25.legacyParts25=e=>{let r=e.legacyRecipe25||host25.legacyRecipe25(e.model);if(!r)throw Error('مدل فاقد فرمول منتشرشده است');let m=JSON.parse(JSON.stringify(r));for(let v of m.vars){let a={A:e.d,B:e.w,C:e.H};if(Object.hasOwn(a,v.key))v.value=a[v.key]}let res=window.HirkaTechnicalLibrary.compute(m);if(res.errors?.length)throw Error(res.errors.join('؛ '));return res.result};
@@ -3775,7 +3775,7 @@ host25.transfer25=(rows,liveIds)=>{if(!binding||S.pid!==binding.pid||S.spaces[S.
  const nav3=document.getElementById('b3');if(nav3)nav3.style.setProperty('display','none','important');
  for(let t of document.querySelectorAll('#tab14 .h46tile')){let cmd=t.getAttribute('onclick')||'';if(cmd==='tab(3)')t.style.setProperty('display','none','important');if(cmd==='tab(8)'){const label=t.querySelector('span');if(label)label.textContent=title}}
 })();
-</script><script>/* HIRKA 2.6.3 | print design system */
+</script><script>/* HIRKA 2.6.7 | print design system */
 const PDF260={ink:'#2B241F',wood:'#684328',cream:'#D8C7B2',gold:'#B08D57',paper:'#F7F3EE',white:'#FFFFFF',green:'#426650',red:'#9B4A3B',muted:'#73665B',line:'#E5DDD2'};
 const PDF260Font='Vazirmatn, DejaVu Sans, Tahoma, sans-serif';
 function pdf260Text(x,v,px,y,size=26,weight=400,color=PDF260.ink,align='right'){x.font=weight+' '+size+'px '+(/^[\x20-\x7e]+$/.test(String(v??''))?'Arial, DejaVu Sans, sans-serif':PDF260Font);x.fillStyle=color;x.textAlign=align;x.direction=align==='left'?'ltr':'rtl';x.fillText(String(v??''),px,y)}
